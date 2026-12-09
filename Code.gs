@@ -107,8 +107,8 @@ function doPost(e) {
   try {
     body = JSON.parse(e.postData.contents || '{}');
     const token = String(body.token || '');
-    const pinSet = PropertiesService.getScriptProperties().getProperty('STAFF_PIN');
-    const isStaff = !!pinSet && body.pin === pinSet;
+    const pinSet = String(PropertiesService.getScriptProperties().getProperty('STAFF_PIN') || '').trim();
+    const isStaff = !!pinSet && String(body.pin || '').trim() === pinSet;
     const s = sheet_();
     let all = readAll_();
     const fail = err => json_({ ok: false, error: err, bookings: public_(all, token) });

@@ -465,7 +465,7 @@ $("#pinNo").addEventListener("click",()=>$("#pinDlg").classList.remove("on"));
 $("#pinForm").addEventListener("submit",async e=>{e.preventDefault();const p=$("#pinIn").value.trim();
   if(!API_URL){$("#pinDlg").classList.remove("on");setStaff(true);toast("Demo mode: staff on");return}
   pin=p;try{await api("checkPin",{});try{sessionStorage.setItem("jatf-pin",p)}catch(e){}$("#pinDlg").classList.remove("on");setStaff(true);toast("Staff mode on")}
-  catch(err){pin="";toast("Wrong staff PIN",1)}});
+  catch(err){pin="";toast(err&&err.code=="badpin"?"Wrong staff PIN":"Can't reach the booking server — try again",1)}});
 
 /* boot */
 /* intro reveal: wait for the schedule (max 8 s), at least 0.7 s on screen */
